@@ -1,0 +1,28 @@
+{
+  "name": "XOANON Music",
+  "short_name": "XOANON",
+  "description": "Offline music player — access your entire local library.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%231a1a1a'/%3E%3Ccircle cx='96' cy='96' r='48' fill='none' stroke='%23bb86fc' stroke-width='8'/%3E%3Ccircle cx='96' cy='96' r='16' fill='%23bb86fc'/%3E%3Cline x1='96' y1='48' x2='96' y2='64' stroke='%23bb86fc' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%231a1a1a'/%3E%3Ccircle cx='256' cy='256' r='128' fill='none' stroke='%23bb86fc' stroke-width='20'/%3E%3Ccircle cx='256' cy='256' r='42' fill='%23bb86fc'/%3E%3Cline x1='256' y1='128' x2='256' y2='170' stroke='%23bb86fc' stroke-width='20' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "prefer_related_applications": false
+}

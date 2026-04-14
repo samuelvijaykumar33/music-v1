@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>XOANON Music</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#121212">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0"/>
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <h1 class="app-brand" id="header-title">Songs</h1>
+    <button class="install-btn hidden" id="install-btn" onclick="triggerInstall()">
+      <span class="material-symbols-rounded" style="font-size:18px">download</span> Install
+    </button>
+    <button class="icon-btn" onclick="loadMusicLibrary()" title="Load music">
+      <span class="material-symbols-rounded">folder_open</span>
+    </button>
+    <button class="icon-btn" onclick="showPage('settings')">
+      <span class="material-symbols-rounded">settings</span>
+    </button>
+  </header>
+
+  <!-- SEARCH BAR -->
+  <div id="search-bar" class="search-bar">
+    <span class="material-symbols-rounded search-icon">search</span>
+    <input id="search-input" type="search" placeholder="Songs, artists, albums..."
+      oninput="onSearch(this.value)" autocomplete="off" autocorrect="off" spellcheck="false"/>
+    <button class="icon-btn" onclick="clearSearch()" style="padding:4px">
+      <span class="material-symbols-rounded" style="font-size:18px">close</span>
+    </button>
+  </div>
+
+  <!-- CONTENT -->
+  <main class="content-area">
+
+    <section id="page-songs" class="page active">
+      <div class="list-container" id="songs-list"></div>
+    </section>
+
+    <section id="page-albums" class="page">
+      <div id="albums-grid" class="list-container"></div>
+    </section>
+
+    <section id="page-artists" class="page">
+      <div id="artists-grid" class="grid-container"></div>
+    </section>
+
+    <section id="page-playlists" class="page">
+      <div class="list-container" id="playlists-list"></div>
+    </section>
+
+    <section id="page-settings" class="page">
+      <div id="settings-content"></div>
+    </section>
+
+  </main>
+
+  <!-- MINI PLAYER -->
+  <div class="mini-player" id="mini-player" onclick="toggleFullPlayer()">
+    <div class="mini-progress-bar">
+      <div class="mini-progress-fill" id="mini-progress-fill"></div>
+    </div>
+    <div class="mini-content">
+      <div class="mini-cover">
+        <img class="cover-art-img" src="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:6px">
+        <span class="material-symbols-rounded">music_note</span>
+      </div>
+      <div class="mini-info">
+        <div class="mini-title" id="mini-title">Not Playing</div>
+        <div class="mini-artist" id="mini-artist">—</div>
+      </div>
+      <div class="mini-controls" onclick="event.stopPropagation()">
+        <button class="icon-btn" onclick="togglePlay()">
+          <span class="material-symbols-rounded" id="mini-play-icon">play_arrow</span>
+        </button>
+        <button class="icon-btn" onclick="nextTrack()">
+          <span class="material-symbols-rounded">skip_next</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" data-page="songs" onclick="showPage('songs')">
+      <span class="material-symbols-rounded">music_note</span><span>Songs</span>
+    </div>
+    <div class="nav-item" data-page="albums" onclick="showPage('albums')">
+      <span class="material-symbols-rounded">album</span><span>Albums</span>
+    </div>
+    <div class="nav-item" data-page="artists" onclick="showPage('artists')">
+      <span class="material-symbols-rounded">person</span><span>Artists</span>
+    </div>
+    <div class="nav-item" data-page="playlists" onclick="showPage('playlists')">
+      <span class="material-symbols-rounded">queue_music</span><span>Playlists</span>
+    </div>
+  </nav>
+
+</div>
+
+<!-- FULL PLAYER -->
+<div class="full-player" id="full-player">
+  <div class="player-header">
+    <button class="icon-btn" onclick="toggleFullPlayer()">
+      <span class="material-symbols-rounded">expand_more</span>
+    </button>
+    <div class="player-header-title">Now Playing</div>
+    <button class="icon-btn" onclick="showQueue()">
+      <span class="material-symbols-rounded">queue_music</span>
+    </button>
+  </div>
+
+  <div class="cover-art-container">
+    <div class="cover-art">
+      <img class="cover-art-img" src="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:20px">
+      <span class="material-symbols-rounded" style="font-size:100px;color:var(--on-muted)">music_note</span>
+    </div>
+  </div>
+
+  <div class="player-info">
+    <div class="player-top-row">
+      <div style="flex:1;overflow:hidden">
+        <div class="player-title" id="player-title">Not Playing</div>
+        <div class="player-artist" id="player-artist">—</div>
+        <div class="player-album" id="player-album"></div>
+      </div>
+      <button class="icon-btn" id="fav-btn" onclick="toggleFavourite()" style="flex-shrink:0">
+        <span class="material-symbols-rounded" style="font-variation-settings:'FILL' 0">favorite</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="progress-bar" onclick="seekAudio(event)">
+      <div class="progress-fill" id="progress-fill"></div>
+      <div class="progress-thumb"></div>
+    </div>
+    <div class="time-row">
+      <span id="time-current">0:00</span>
+      <span id="time-total">0:00</span>
+    </div>
+  </div>
+
+  <!-- Volume -->
+  <div class="volume-row">
+    <span class="material-symbols-rounded" style="font-size:18px;color:var(--on-muted)">volume_down</span>
+    <input type="range" min="0" max="1" step="0.01" value="1"
+      oninput="changeVolume(this.value)"
+      style="flex:1;accent-color:var(--primary)">
+    <span class="material-symbols-rounded" style="font-size:18px;color:var(--on-muted)">volume_up</span>
+  </div>
+
+  <div class="main-controls">
+    <button class="icon-btn md" id="shuffle-btn" onclick="toggleShuffle()">
+      <span class="material-symbols-rounded">shuffle</span>
+    </button>
+    <button class="icon-btn lg" onclick="prevTrack()">
+      <span class="material-symbols-rounded">skip_previous</span>
+    </button>
+    <button class="icon-btn play-pause-btn" onclick="togglePlay()">
+      <span class="material-symbols-rounded" id="player-play-icon">play_arrow</span>
+    </button>
+    <button class="icon-btn lg" onclick="nextTrack()">
+      <span class="material-symbols-rounded">skip_next</span>
+    </button>
+    <button class="icon-btn md" id="repeat-btn" onclick="toggleRepeat()">
+      <span class="material-symbols-rounded" id="repeat-icon">repeat</span>
+    </button>
+  </div>
+
+  <!-- Share button -->
+  <div style="text-align:center;padding:0 28px 32px">
+    <button class="icon-btn" onclick="shareSong(state.currentIndex)" style="gap:6px;color:var(--on-muted);font-size:13px;border-radius:100px;padding:8px 16px">
+      <span class="material-symbols-rounded" style="font-size:18px">share</span> Share
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" onclick="if(event.target===this)closeModal()"></div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- File input -->
+<input type="file" id="file-input" multiple accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.opus" style="display:none" onchange="handleFileInput(event)"/>
+
+<audio id="audio-player"></audio>
+<script src="script.js"></script>
+</body>
+</html>
